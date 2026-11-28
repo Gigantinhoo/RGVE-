@@ -10,8 +10,14 @@ create table if not exists public.plants (
   name text not null,
   scientific_name text,
   height text not null,
-  dap text not null,
+  dap text,
+  -- price remains as a compatibility field for older versions of the app.
   price numeric(12,2) not null default 0 check (price >= 0),
+  price_vale numeric(12,2) not null default 0 check (price_vale >= 0),
+  price_rony numeric(12,2) not null default 0 check (price_rony >= 0),
+  categories text[] not null default array['Planta']::text[],
+  category text,
+  subcategory text,
   availability text not null default 'Disponível'
     check (availability in ('Disponível', 'Sob consulta', 'Indisponível')),
   photo_url text not null,
