@@ -32,7 +32,6 @@ Aplicação web interna para Vale Europeu Plantas e Rony Gigante. O frontend é 
 6. Em **Project Settings > API**, copie a **Project URL** e a chave pública **anon/publishable**.
 
 ### Projeto Supabase já existente
-Antes de publicar esta versão, abra o SQL Editor e execute **uma vez** o arquivo `migracao_precos_marcas_dap.sql`. A migração:
 - torna o DAP opcional;
 - cria as colunas de preço por marca;
 - cria/regulariza os campos de categoria usados pelo sistema;
