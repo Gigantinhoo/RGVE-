@@ -9,3 +9,4 @@
 - Cache de imagens durante a geração dos documentos.
 
 Não é necessário executar migração SQL para preços por marca.
+- Categoria **Palmeira** no cadastro e nos filtros, com aba própria de visualização e título específico no PDF do catálogo.

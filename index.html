@@ -39,11 +39,11 @@
 </main>
 <main id="appView" class="wrap hidden">
   <section class="hero"><div><div class="eyebrow">Painel de gestão comercial</div><h1>Seu viveiro. Em ordem.</h1><p>Um catálogo centralizado para organizar apresentações, consultar valores e criar propostas comerciais com a identidade da marca escolhida.</p></div><div class="connection"><span id="connectionDot" class="dot"></span><span id="connectionStatus">Verificando conexão...</span></div></section>
-  <nav class="tabs" aria-label="Navegação principal"><button class="tab active" data-tab="catalog">Catálogo geral</button><button class="tab" data-tab="trees">Árvores</button><button class="tab" data-tab="fruit">Frutíferas</button><button class="tab" data-tab="native">Árvores nativas</button><button class="tab" data-tab="new">Cadastrar planta</button><button class="tab" data-tab="quote">Orçamentos</button></nav>
+  <nav class="tabs" aria-label="Navegação principal"><button class="tab active" data-tab="catalog">Catálogo geral</button><button class="tab" data-tab="trees">Árvores</button><button class="tab" data-tab="fruit">Frutíferas</button><button class="tab" data-tab="native">Árvores nativas</button><button class="tab" data-tab="palms">Palmeiras</button><button class="tab" data-tab="new">Cadastrar planta</button><button class="tab" data-tab="quote">Orçamentos</button></nav>
   <section id="catalogSection" class="panel">
     <div class="panel-head"><div><h2 id="catalogTitle">Catálogo de plantas</h2><div id="plantCount" class="subhead">Catálogo compartilhado pelas duas marcas</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><select id="catalogPdfBrand" aria-label="Marca do catálogo PDF" class="btn soft"><option value="vale">PDF · Vale Europeu</option><option value="rony">PDF · Rony Gigante</option></select><button id="generateCatalogPdf" class="btn gold" type="button">PDF sem valores ↗</button><button id="addPlantBtn" class="btn primary" type="button">＋ Nova planta</button></div></div>
     <div class="stats"><div class="stat"><div class="stat-label">Apresentações</div><div id="statTotal" class="stat-value">0</div></div><div class="stat"><div class="stat-label">Disponíveis</div><div id="statAvailable" class="stat-value">0</div></div><div class="stat"><div class="stat-label">Espécies</div><div id="statSpecies" class="stat-value">0</div></div></div>
-    <div class="toolbar"><div class="field"><label for="searchPlant">Buscar no catálogo</label><input id="searchPlant" type="search" placeholder="Nome popular ou científico..."></div><div class="field" style="max-width:190px"><label for="filterCategory">Categoria</label><select id="filterCategory"><option value="">Todas</option><option>Planta</option><option>Árvore</option><option>Frutífera</option><option>Árvore nativa</option></select></div><div class="field" style="max-width:190px"><label for="filterAvailability">Disponibilidade</label><select id="filterAvailability"><option value="">Todas</option><option>Disponível</option><option>Sob consulta</option><option>Indisponível</option></select></div></div>
+    <div class="toolbar"><div class="field"><label for="searchPlant">Buscar no catálogo</label><input id="searchPlant" type="search" placeholder="Nome popular ou científico..."></div><div class="field" style="max-width:190px"><label for="filterCategory">Categoria</label><select id="filterCategory"><option value="">Todas</option><option>Planta</option><option>Árvore</option><option>Frutífera</option><option>Árvore nativa</option><option>Palmeira</option></select></div><div class="field" style="max-width:190px"><label for="filterAvailability">Disponibilidade</label><select id="filterAvailability"><option value="">Todas</option><option>Disponível</option><option>Sob consulta</option><option>Indisponível</option></select></div></div>
     <div id="catalogGrid" class="catalog-grid"><div class="empty">Carregando catálogo...</div></div>
   </section>
   <section id="newSection" class="panel hidden">
@@ -52,7 +52,7 @@
     <form id="plantForm"><input id="plantId" type="hidden"><div class="form-grid">
       <div class="field"><label for="plantName">Nome popular *</label><input id="plantName" required maxlength="100" placeholder="Ex.: Jabuticaba"></div>
       <div class="field"><label for="scientific">Nome científico</label><input id="scientific" maxlength="140" placeholder="Ex.: Plinia cauliflora"></div>
-      <div class="field"><label>Categoria(s) *</label><div id="categoryChoices" class="category-choices"><label class="category-choice"><input type="checkbox" name="plantCategory" value="Planta"> Planta</label><label class="category-choice"><input type="checkbox" name="plantCategory" value="Árvore"> Árvore</label><label class="category-choice"><input type="checkbox" name="plantCategory" value="Frutífera"> Frutífera</label><label class="category-choice"><input type="checkbox" name="plantCategory" value="Árvore nativa"> Árvore nativa</label></div><small class="subhead">Você pode selecionar mais de uma. Ex.: Frutífera + Árvore nativa.</small></div>
+      <div class="field"><label>Categoria(s) *</label><div id="categoryChoices" class="category-choices"><label class="category-choice"><input type="checkbox" name="plantCategory" value="Planta"> Planta</label><label class="category-choice"><input type="checkbox" name="plantCategory" value="Árvore"> Árvore</label><label class="category-choice"><input type="checkbox" name="plantCategory" value="Frutífera"> Frutífera</label><label class="category-choice"><input type="checkbox" name="plantCategory" value="Árvore nativa"> Árvore nativa</label><label class="category-choice"><input type="checkbox" name="plantCategory" value="Palmeira"> Palmeira</label></div><small class="subhead">Você pode selecionar mais de uma. Ex.: Frutífera + Árvore nativa.</small></div>
       <div class="field"><label for="subcategory">Subcategoria</label><input id="subcategory" maxlength="80" placeholder="Ex.: cítrica, tropical, ornamental..."></div>
       <div class="field"><label for="height">Altura *</label><input id="height" required maxlength="40" placeholder="Ex.: 2,5 m"></div>
       <div class="field"><label for="dap">DAP</label><input id="dap" maxlength="40" placeholder="Opcional · Ex.: 8 cm"></div>
@@ -94,7 +94,7 @@
   const configured = () => SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('COLE_A_') && SUPABASE_ANON_KEY.length > 20 && !SUPABASE_ANON_KEY.includes('COLE_A_');
   function toast(message){const el=$('toast');el.textContent=message;el.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),3600)}
   function escapeHtml(value=''){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
-  function switchTab(tab){catalogMode=tab;document.querySelectorAll('.tab').forEach(button=>button.classList.toggle('active',button.dataset.tab===tab));const catalogTabs=['catalog','trees','fruit','native'];$('catalogSection').classList.toggle('hidden',!catalogTabs.includes(tab));$('newSection').classList.toggle('hidden',tab!=='new');$('quoteSection').classList.toggle('hidden',tab!=='quote');if(catalogTabs.includes(tab)){const titles={catalog:'Catálogo geral',trees:'Catálogo de árvores',fruit:'Catálogo de frutíferas',native:'Catálogo de árvores nativas'};$('catalogTitle').textContent=titles[tab];renderCatalog()}if(tab==='quote')refreshQuoteOptions()}
+  function switchTab(tab){catalogMode=tab;document.querySelectorAll('.tab').forEach(button=>button.classList.toggle('active',button.dataset.tab===tab));const catalogTabs=['catalog','trees','fruit','native','palms'];$('catalogSection').classList.toggle('hidden',!catalogTabs.includes(tab));$('newSection').classList.toggle('hidden',tab!=='new');$('quoteSection').classList.toggle('hidden',tab!=='quote');if(catalogTabs.includes(tab)){const titles={catalog:'Catálogo geral',trees:'Catálogo de árvores',fruit:'Catálogo de frutíferas',native:'Catálogo de árvores nativas',palms:'Catálogo de palmeiras'};$('catalogTitle').textContent=titles[tab];renderCatalog()}if(tab==='quote')refreshQuoteOptions()}
   document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click',()=>switchTab(button.dataset.tab)));
   $('addPlantBtn').addEventListener('click',()=>{resetForm();switchTab('new')});$('cancelPlantBtn').addEventListener('click',()=>switchTab('catalog'));
   $('searchPlant').addEventListener('input',renderCatalog);$('filterCategory').addEventListener('change',renderCatalog);$('filterAvailability').addEventListener('change',renderCatalog);
@@ -111,6 +111,7 @@
     if(catalogMode==='trees')return cats.includes('Árvore');
     if(catalogMode==='fruit')return cats.includes('Frutífera');
     if(catalogMode==='native')return cats.includes('Árvore nativa');
+    if(catalogMode==='palms')return cats.includes('Palmeira');
     return true;
   }
   function currentCatalogList(){
@@ -155,7 +156,7 @@
     return new File([blob],(file.name.replace(/\.[^.]+$/,'')||'planta')+'.jpg',{type:'image/jpeg',lastModified:Date.now()});
   }
   async function uploadPhoto(file){const optimized=await compressPhoto(file);const path=`${crypto.randomUUID()}.jpg`;const {error}=await db.storage.from('plant-photos').upload(path,optimized,{upsert:false,contentType:'image/jpeg',cacheControl:'3600'});if(error)throw error;return db.storage.from('plant-photos').getPublicUrl(path).data.publicUrl}
-  const ALL_CATEGORIES=['Planta','Árvore','Frutífera','Árvore nativa'];
+  const ALL_CATEGORIES=['Planta','Árvore','Frutífera','Árvore nativa','Palmeira'];
   function plantCategories(p){
     const values=Array.isArray(p.categories)?p.categories.filter(Boolean):[];
     if(values.length)return values;
@@ -204,7 +205,7 @@
       doc.setTextColor(...muted);doc.setFont('helvetica','normal');doc.setFontSize(7);doc.text('Disponibilidade e condições comerciais sujeitas à confirmação no momento do pedido.',margin,282);doc.setFont('helvetica','bold');doc.text(brand,pageW-margin,282,{align:'right'});const filename=`orcamento-${isVale?'vale-europeu':'rony-gigante'}-${new Date().toISOString().slice(0,10)}.pdf`;doc.save(filename);toast('PDF gerado com sucesso.')}catch(error){toast('Não foi possível gerar o PDF: '+error.message)}finally{pdfImageCache.clear();button.disabled=false;button.textContent='Gerar PDF profissional ↗'}}
 
   function catalogModeLabel(){
-    return ({catalog:'CATÁLOGO GERAL',trees:'ÁRVORES',fruit:'FRUTÍFERAS',native:'ÁRVORES NATIVAS'})[catalogMode]||'CATÁLOGO';
+    return ({catalog:'CATÁLOGO GERAL',trees:'ÁRVORES',fruit:'FRUTÍFERAS',native:'ÁRVORES NATIVAS',palms:'PALMEIRAS'})[catalogMode]||'CATÁLOGO';
   }
   async function generateCatalogPdf(){
     const list=currentCatalogList();
